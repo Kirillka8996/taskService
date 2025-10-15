@@ -8,11 +8,12 @@ import (
 	"github.com/go-chi/render"
 )
 
-// TODO сделать не по квери параметру а по пути /deleteTask/{id}
-func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
-	queryParameters := r.URL.Query()
+type DeleteResponse struct {
+	Success bool `json:"success"`
+}
 
-	id := queryParameters.Get("id")
+func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
 
 	deleted, err := api.s.DeleteTask(r.Context(), id)
 	if err != nil {
@@ -20,7 +21,9 @@ func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	render.JSON(w, r, map[string]bool{
-		"success": deleted,
-	})
+	response := DeleteResponse{
+		Success: deleted,
+	}
+
+	render.JSON(w, r, response)
 }
