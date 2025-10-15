@@ -3,6 +3,7 @@ package api
 import (
 	"fmt"
 	"net/http"
+	error_json "taskService/pkg/errorJson"
 
 	"github.com/go-chi/render"
 )
@@ -15,9 +16,11 @@ func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
 
 	deleted, err := api.s.DeleteTask(r.Context(), id)
 	if err != nil {
-		http.Error(w, fmt.Errorf("ошибка удаления таски %v", err).Error(), http.StatusBadRequest)
+		error_json.SendError(w, r, http.StatusBadRequest, fmt.Errorf("ошибка удаления таски %v", err).Error())
 		return
 	}
 
-	render.JSON(w, r, deleted)
+	render.JSON(w, r, map[string]bool{
+		"success": deleted,
+	})
 }

@@ -3,6 +3,7 @@ package api
 import (
 	"fmt"
 	"net/http"
+	error_json "taskService/pkg/errorJson"
 
 	"github.com/go-chi/render"
 )
@@ -19,7 +20,7 @@ func (api *API) updateTask(w http.ResponseWriter, r *http.Request) {
 
 	task, err := api.s.UpdateTask(r.Context(), id, title, description, status)
 	if err != nil {
-		http.Error(w, fmt.Errorf("ошибка обновления таски %v", err).Error(), http.StatusBadRequest)
+		error_json.SendError(w, r, http.StatusBadRequest, fmt.Errorf("ошибка обновления таски %v", err).Error())
 		return
 	}
 	render.JSON(w, r, task)

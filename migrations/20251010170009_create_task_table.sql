@@ -5,7 +5,7 @@ CREATE TABLE tasks (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     description TEXT DEFAULT '',
-    status VARCHAR(255) DEFAULT '',
+    status VARCHAR(255) DEFAULT 'в процессе',
     created_at TIMESTAMP DEFAULT NOW(),
     deleted_at TIMESTAMP 
 );
