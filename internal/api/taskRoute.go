@@ -16,9 +16,9 @@ func apiRouter(api *API) chi.Router {
 
 func v1Router(api *API) chi.Router {
 	r := chi.NewRouter()
-	r.Post("/createTask", api.createTask)
-	r.Delete("/deleteTask", api.deleteTask)
-	r.Patch("/updateTask", api.updateTask)
-	r.Get("/taskList", api.getTaskList)
+	r.Post("/task", api.createTask)
+	r.Delete("/task/{id}", api.deleteTask)
+	r.Patch("/task", api.updateTask)
+	r.Get("/task-list", api.getTaskList)
 	return r
 }
