@@ -3,14 +3,11 @@ package api
 import (
 	"fmt"
 	"net/http"
+	"taskService/internal/api/models"
 	error_json "taskService/pkg/errorJson"
 
 	"github.com/go-chi/render"
 )
-
-type DeleteResponse struct {
-	Success bool `json:"success"`
-}
 
 func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
@@ -21,7 +18,7 @@ func (api *API) deleteTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	response := DeleteResponse{
+	response := models.DeleteResponse{
 		Success: deleted,
 	}
 
