@@ -1,0 +1,182 @@
+openapi: 3.0.3
+info:
+  title: Task Service API
+  description: API для управления задачами (tasks)
+  version: 1.0.0
+
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Development server
+
+paths:
+  /task:
+    post:
+      summary: Создание новой задачи
+      description: Создает новую задачу с указанным заголовком и описанием
+      tags:
+        - Tasks
+      parameters:
+        - name: title
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Заголовок задачи
+        - name: description
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Описание задачи
+      responses:
+        '200':
+          description: Успешное создание задачи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Ошибка валидации параметров
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Удаление задачи
+      description: Удаляет задачу по указанному идентификатору (мягкое удаление)
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Идентификатор задачи
+      responses:
+        '200':
+          description: Успешное удаление задачи
+          content:
+            application/json: {}
+        '400':
+          description: Ошибка валидации ID или задачи не существует
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    patch:
+      summary: Обновление задачи
+      description: Обновляет поля существующей задачи
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Идентификатор задачи
+        - name: title
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Новый заголовок задачи
+        - name: description
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Новое описание задачи
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Новый статус задачи
+      responses:
+        '200':
+          description: Успешное обновление задачи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Ошибка валидации параметров
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /task-list:
+    get:
+      summary: Получение списка задач
+      description: Возвращает список всех активных задач (не удаленных)
+      tags:
+        - Tasks
+      responses:
+        '200':
+          description: Успешное получение списка задач
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Уникальный идентификатор задачи
+          example: "123"
+        title:
+          type: string
+          description: Заголовок задачи
+          example: "Завершить проект"
+        description:
+          type: string
+          description: Подробное описание задачи
+          example: "Необходимо завершить разработку API для управления задачами"
+        status:
+          type: string
+          description: Текущий статус задачи
+          example: "in_progress"
+        created_at:
+          type: string
+          format: date-time
+          description: Дата и время создания задачи
+          example: "2026-10-01T12:00:00Z"
+      required:
+        - id
+        - title
+        - description
+        - status
+        - created_at
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Сообщение об ошибке
+          example: "ошибка создания таски: параметры не должны быть пустые"
+        code:
+          type: integer
+          description: HTTP статус код
+          example: 400
+
+
+tags:
+  - name: Tasks
+    description: Операции с задачами
